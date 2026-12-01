@@ -226,6 +226,187 @@ body {
   border-color: var(--red);
 }
 
+.row-btn.approve {
+  color: #15803d;
+}
+
+.row-btn.approve:hover {
+  border-color: #15803d;
+}
+
+/* ── Completeness summary (clickable counts above the table) ── */
+.gap-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gap-summary[hidden] {
+  display: none;
+}
+
+.gap-chip {
+  padding: 6px 11px;
+  background: var(--white);
+  color: var(--text2);
+  border: 1.5px solid var(--border2);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-family: var(--font);
+  cursor: pointer;
+}
+
+.gap-chip strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.gap-chip:hover {
+  border-color: var(--navy);
+}
+
+.gap-chip.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.gap-chip.active strong {
+  color: var(--white);
+}
+
+.gap-eol-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 4px;
+  font-size: 12.5px;
+  color: var(--text2);
+  cursor: pointer;
+}
+
+.gap-note {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text3);
+}
+
+/* ── Status chips (per-row) ── */
+.status-cell {
+  min-width: 150px;
+}
+
+.chip {
+  display: inline-block;
+  margin: 1px 4px 1px 0;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip.ok      { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
+.chip.missing { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+.chip.na      { color: var(--text3); background: var(--bg); border-color: var(--border); }
+.chip.gap     { color: #b45309; background: #fffbeb; border-color: #fde68a; }
+.chip.draft   { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+
+/* ── Draft preview (review row + edit form) ── */
+.draft-preview {
+  margin-top: 8px;
+  padding: 10px 12px;
+  max-width: 560px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.draft-preview p {
+  margin: 0;
+}
+
+.draft-preview dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  margin: 8px 0 0;
+}
+
+.draft-preview p + dl {
+  padding-top: 8px;
+  border-top: 1px solid #bfdbfe;
+}
+
+.draft-preview dt {
+  font-weight: 600;
+  color: var(--text2);
+}
+
+.draft-preview dd {
+  margin: 0;
+}
+
+.draft-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+#draft-box .draft-preview {
+  margin-top: 0;
+  max-width: none;
+}
+
+/* ── CAD file picker (edit form) ── */
+.cad-state {
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.cad-state.ok      { color: #15803d; }
+.cad-state.missing { color: #b91c1c; }
+.cad-state.na      { color: var(--text3); }
+
+.cad-add-row {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+
+.cad-add-row input {
+  flex: 1;
+}
+
+.photo-filename.not-found {
+  color: var(--red);
+}
+
+.form-row label.cad-na-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.cad-na-label input {
+  width: auto;
+}
+
+.field-hint code {
+  font-family: var(--mono);
+  background: var(--bg2);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
 /* ── Modal / form ── */
 .admin-modal-overlay {
   position: fixed;

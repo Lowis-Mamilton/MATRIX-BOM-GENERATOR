@@ -532,6 +532,35 @@ header {
   border-radius: var(--r-pill);
 }
 
+/* Below-MOQ warning — MOQ is advisory, so this flags rather than blocks.
+   Shown under the qty control (card + detail page) and on cart rows. */
+.moq-warn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #FF9F0A;                                /* systemOrange */
+}
+.moq-warn::before {
+  content: "!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #FF9F0A;
+  color: #1b0d02;
+  font-size: 9px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.moq-warn[hidden] { display: none; }
+.selected-item .moq-warn { margin-top: 3px; }
+
 /* End of life: dim the goods, not the words. A blanket opacity on the whole
    card drags the text under AA on this background. */
 .product-card.eol .card-img-wrap { filter: grayscale(0.75); }
@@ -1219,6 +1248,12 @@ body > div:has(#export-ok) textarea::placeholder { color: var(--text-dim); }
 body > div:has(#export-ok) .export-format { accent-color: var(--accent); }
 
 body > div:has(#export-ok) #shipping-preview { color: var(--accent-2) !important; }
+
+body > div:has(#export-ok) #moq-notice {
+  color: #FF9F0A !important;
+  background: rgba(255,159,10,0.12) !important;
+  border-color: rgba(255,159,10,0.4) !important;
+}
 
 body > div:has(#export-ok) #export-ok {
   background: linear-gradient(180deg, var(--cta-hi), var(--cta)) !important;

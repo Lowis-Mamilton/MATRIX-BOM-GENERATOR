@@ -187,43 +187,54 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // ─── Shared quantity control wiring ───────────────────────────
   // Wires up +/-/input behavior for a product against any set of DOM
-  // elements — used by both the grid card and the detail page so MOQ
-  // snapping and cart updates stay in one place.
-  function attachQtyControl(p, { minus, input, plus }) {
-    function applyMOQ(val) {
-      let v = Math.floor(Number(val));
-      if (isNaN(v) || v < 0) v = 0;
-      if (v > 0 && v < p.moq) v = p.moq; // snap up to MOQ
-      return v;
+  // elements — used by both the grid card and the detail page so the
+  // MOQ warning and cart updates stay in one place.
+  //
+  // MOQ is advisory, not enforced: any quantity can be entered, and a
+  // quantity below the minimum is only flagged — here (`warn`), in the
+  // cart drawer, and in the export modal when an Order Form is picked.
+  function isBelowMoq(p) {
+    return p.qty > 0 && p.qty < p.moq;
+  }
+
+  function attachQtyControl(p, { minus, input, plus, warn }) {
+    function refreshWarn() {
+      if (!warn) return;
+      const below = isBelowMoq(p);
+      warn.hidden = !below;
+      warn.textContent = below ? `Below MOQ (${p.moq})` : "";
     }
 
-    function setQty(v) {
+    function setQty(val) {
+      let v = Math.floor(Number(val));
+      if (!Number.isFinite(v) || v < 0) v = 0;
       p.qty = v;
       input.value = v;
+      refreshWarn();
       updateCart();
     }
 
-    plus.addEventListener("click", () => {
-      const current = p.qty;
-      setQty(current === 0 ? p.moq : current + 1); // first click → jump to MOQ
-    });
+    plus.addEventListener("click", () => setQty(p.qty + 1));
+    minus.addEventListener("click", () => setQty(p.qty - 1));
+    input.addEventListener("change", () => setQty(input.value));
 
-    minus.addEventListener("click", () => {
-      const current = p.qty;
-      setQty(current <= p.moq ? 0 : current - 1); // drop to 0 (remove from cart)
-    });
-
-    input.addEventListener("change", () => {
-      setQty(applyMOQ(input.value));
-    });
+    refreshWarn();
   }
 
   // ─── CAD (STEP file) download ─────────────────────────────────
-  // Each part's CAD file is expected at cad/<code>.step. Some existing
-  // files in cad/ use a .STEP extension instead, so we try that as a
-  // same-origin fallback before giving up. Requires the page to be
-  // served over http(s) (e.g. Live Server / GitHub Pages) — fetch
-  // cannot read local files when opened directly via file://.
+  // Which files belong to a part:
+  //   - p.cad (array of filenames inside cad/) when present — used for
+  //     parts whose files don't follow the naming rule (left/right pairs,
+  //     "_New" revisions, stray spaces…). Every listed file is downloaded.
+  //   - otherwise cad/<code>.step, falling back to cad/<code>.STEP.
+  // Parts flagged p.cadNA (bundles, cables) have no CAD at all; the detail
+  // page doesn't render the button for them, so this is never called.
+  // Requires the page to be served over http(s) (e.g. Live Server /
+  // GitHub Pages) — fetch cannot read local files under file://.
+  function cadFileList(p) {
+    return Array.isArray(p.cad) && p.cad.length ? p.cad : null;
+  }
+
   function attachStepDownload(p, { button, status }) {
     if (!button) return;
 
@@ -237,31 +248,54 @@ document.addEventListener("DOMContentLoaded", async () => {
       return null;
     }
 
+    function saveBlob(blob, filename) {
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+    }
+
     button.addEventListener("click", async () => {
       button.disabled = true;
       status.textContent = "";
       status.className = "step-status";
 
-      const blob =
-        (await tryFetch(`cad/${encodeURIComponent(p.code)}.step`)) ||
-        (await tryFetch(`cad/${encodeURIComponent(p.code)}.STEP`));
+      const listed = cadFileList(p);
+      const found = [];
+      if (listed) {
+        for (const name of listed) {
+          const blob = await tryFetch(`cad/${encodeURIComponent(name)}`);
+          if (blob) found.push({ blob, name });
+        }
+      } else {
+        const blob =
+          (await tryFetch(`cad/${encodeURIComponent(p.code)}.step`)) ||
+          (await tryFetch(`cad/${encodeURIComponent(p.code)}.STEP`));
+        if (blob) found.push({ blob, name: `${p.code}.step` });
+      }
 
       button.disabled = false;
 
-      if (!blob) {
+      if (found.length === 0) {
         status.textContent = "CAD file not available for this part.";
         status.className = "step-status error";
         return;
       }
 
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = `${p.code}.step`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+      for (let i = 0; i < found.length; i++) {
+        // Space the clicks out — browsers drop back-to-back downloads.
+        if (i > 0) await new Promise(resolve => setTimeout(resolve, 300));
+        saveBlob(found[i].blob, found[i].name);
+      }
+
+      if (listed && found.length < listed.length) {
+        status.textContent = `${listed.length - found.length} of ${listed.length} CAD files could not be found.`;
+        status.className = "step-status error";
+      }
     });
   }
 
@@ -408,14 +442,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     qtyCtrl.appendChild(plusBtn);
     qtyRow.appendChild(qtyCtrl);
 
+    const moqWarn = document.createElement("div");
+    moqWarn.className = "moq-warn";
+    moqWarn.hidden = true;
+
     body.appendChild(codeEl);
     body.appendChild(nameEl);
     body.appendChild(priceEl);
     body.appendChild(moqEl);
     body.appendChild(qtyRow);
+    body.appendChild(moqWarn);
     card.appendChild(body);
 
-    attachQtyControl(p, { minus: minusBtn, input: qtyInput, plus: plusBtn });
+    attachQtyControl(p, { minus: minusBtn, input: qtyInput, plus: plusBtn, warn: moqWarn });
 
     // Clicking the card (outside the qty controls) opens the detail page.
     card.addEventListener("click", e => {
@@ -605,11 +644,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             <input type="number" min="0" value="${p.qty}">
             <button type="button" class="plus">+</button>
           </div>
+          <div class="moq-warn" hidden></div>
+          ${p.cadNA ? "" : `
           <button type="button" class="step-download-btn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download STEP File
+            ${cadFileList(p) && p.cad.length > 1 ? `Download STEP Files (${p.cad.length})` : "Download STEP File"}
           </button>
-          <div class="step-status"></div>
+          <div class="step-status"></div>`}
         </div>
       </div>
       <table class="specs-table">
@@ -641,6 +682,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       minus: detail.querySelector(".detail-qty .minus"),
       input: detail.querySelector(".detail-qty input"),
       plus:  detail.querySelector(".detail-qty .plus"),
+      warn:  detail.querySelector(".moq-warn"),
     });
 
     attachStepDownload(p, {
@@ -876,6 +918,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               : `${p.qty} × NT$${formatMoney(p.price)}&nbsp;=&nbsp;<span class="subtotal">NT$${formatMoney(itemSub)}</span>`
             }
           </div>
+          ${isBelowMoq(p) ? `<div class="moq-warn">Below MOQ (${p.moq})</div>` : ""}
         </div>
       `;
       row.querySelector(".selected-item-img").onerror = fallbackToPlaceholder;
@@ -936,6 +979,8 @@ document.addEventListener("DOMContentLoaded", async () => {
           style="width:90%;padding:8px;margin-bottom:10px;display:block;margin-inline:auto;">
 
         <div id="order-fields">
+          <div id="moq-notice" style="display:none;width:90%;margin:0 auto 10px;padding:8px 10px;box-sizing:border-box;text-align:left;font-size:12px;line-height:1.5;color:#9a3412;background:#fff7ed;border:1px solid #fdba74;border-radius:6px;"></div>
+
           <textarea id="order-address" placeholder="Shipping Address"
             style="width:90%;height:70px;padding:8px;margin-bottom:10px;display:block;margin-inline:auto;"></textarea>
 
@@ -988,6 +1033,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     const zoneRow       = m.querySelector("#zone-row");
     const weightInput   = m.querySelector("#order-weight");
     const preview       = m.querySelector("#shipping-preview");
+
+    // MOQ reminder — lives inside #order-fields, so it only ever shows for
+    // the Order Form format (a BOM lists real usage, where MOQ is moot).
+    // It informs and never blocks: the order can still be exported.
+    const moqNotice = m.querySelector("#moq-notice");
+    const belowMoq  = getSelected().filter(isBelowMoq);
+    if (belowMoq.length) {
+      const head = document.createElement("strong");
+      head.textContent = belowMoq.length === 1
+        ? "1 item is below its minimum order quantity:"
+        : `${belowMoq.length} items are below their minimum order quantity:`;
+      moqNotice.appendChild(head);
+      belowMoq.forEach(p => {
+        const line = document.createElement("div");
+        line.textContent = `${p.code} — qty ${p.qty}, MOQ ${p.moq}`;
+        moqNotice.appendChild(line);
+      });
+      moqNotice.style.display = "block";
+    }
 
     function refreshOrderFieldsVisibility() {
       orderFields.style.display = orderCheckbox.checked ? "block" : "none";

@@ -14,9 +14,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const formatMoney = n => Number(n || 0).toLocaleString("en-US");
 
-  let rootHandle, productsFileHandle, categoriesFileHandle, imgDirHandle;
+  const gapSummary      = document.getElementById("gap-summary");
+
+  let rootHandle, productsFileHandle, categoriesFileHandle, imgDirHandle, cadDirHandle;
   let products = [];
   let categories = [];
+  // Filenames actually present in img/ and cad/, scanned on connect. The
+  // completeness check compares against these rather than probing the
+  // server, so it reflects the folder on disk. Names are matched exactly
+  // (case included) because GitHub Pages is case-sensitive.
+  let imgFiles = new Set();
+  let cadFiles = new Set();
+  // Completeness filter: "" (off), a GAPS key, or "draft".
+  let activeGap = "";
+  let includeEol = false;
   // A folder handle restored from IndexedDB that still needs the user to
   // re-grant permission (only possible from a click).
   let pendingHandle = null;
@@ -82,10 +93,13 @@ document.addEventListener("DOMContentLoaded", () => {
     productsFileHandle   = await handle.getFileHandle("products.json", { create: false });
     categoriesFileHandle = await handle.getFileHandle("categories.json", { create: false });
     imgDirHandle         = await handle.getDirectoryHandle("img", { create: false });
+    // cad/ is optional — without it every part simply reads as "No CAD".
+    cadDirHandle         = await handle.getDirectoryHandle("cad", { create: false }).catch(() => null);
     rootHandle = handle;
     pendingHandle = null;
 
     await loadData();
+    [imgFiles, cadFiles] = await Promise.all([listFileNames(imgDirHandle), listFileNames(cadDirHandle)]);
     populateCategoryFilter();
 
     connectStatus.textContent = `Connected: ${rootHandle.name}`;
@@ -161,6 +175,162 @@ document.addEventListener("DOMContentLoaded", () => {
     await writable.close();
   }
 
+  async function listFileNames(dirHandle) {
+    const names = new Set();
+    if (!dirHandle) return names;
+    for await (const [name, entry] of dirHandle.entries()) {
+      if (entry.kind === "file") names.add(name);
+    }
+    return names;
+  }
+
+  // Every write of a product goes through this so the keys land in one
+  // stable order, and so fields the form doesn't know about survive.
+  const KEY_ORDER = [
+    "code", "name", "category", "subCategory", "price", "weight", "moq", "eol",
+    "description", "specs", "photos", "cad", "cadNA", "draft",
+  ];
+  function orderKeys(obj) {
+    const out = {};
+    KEY_ORDER.forEach(k => { if (obj[k] !== undefined) out[k] = obj[k]; });
+    Object.keys(obj).forEach(k => { if (!(k in out) && obj[k] !== undefined) out[k] = obj[k]; });
+    return out;
+  }
+
+  // ─── Completeness check ────────────────────────────────────────
+  // CAD has three states. A part resolves its files the same way the
+  // storefront does: an explicit `cad` list wins, otherwise cad/<code>.step
+  // (or .STEP). `cadNA` marks parts that will never have CAD (bundles,
+  // cables) so they stop counting as missing.
+  function cadStatus(p) {
+    if (p.cadNA) return "na";
+    if (Array.isArray(p.cad) && p.cad.length) {
+      return p.cad.every(f => cadFiles.has(f)) ? "ok" : "missing";
+    }
+    return cadFiles.has(`${p.code}.step`) || cadFiles.has(`${p.code}.STEP`) ? "ok" : "missing";
+  }
+
+  const GAPS = [
+    { key: "cad",         label: "No CAD",         test: p => cadStatus(p) === "missing" },
+    { key: "image",       label: "No image",       test: p => !imgFiles.has(`${p.code}.png`) },
+    { key: "description", label: "No description", test: p => !p.description },
+    { key: "specs",       label: "No specs",       test: p => !p.specs || !Object.keys(p.specs).length },
+    { key: "price",       label: "No price",       test: p => !p.price },
+  ];
+  const hasDraft = p => !!p.draft && (!!p.draft.description || !!p.draft.specs);
+
+  function matchesGap(p, key) {
+    if (!key) return true;
+    if (key === "draft") return hasDraft(p);
+    const gap = GAPS.find(g => g.key === key);
+    return gap ? gap.test(p) : true;
+  }
+
+  // CAD files nothing points at: not any part's default name, not in any
+  // part's `cad` list. These are the ones worth assigning by hand.
+  function unassignedCadFiles() {
+    const used = new Set();
+    products.forEach(p => {
+      used.add(`${p.code}.step`);
+      used.add(`${p.code}.STEP`);
+      (p.cad || []).forEach(f => used.add(f));
+    });
+    return [...cadFiles].filter(f => !used.has(f)).sort((a, b) => a.localeCompare(b));
+  }
+
+  function renderSummary() {
+    gapSummary.hidden = false;
+    gapSummary.innerHTML = "";
+    const scope = products.filter(p => includeEol || !p.eol);
+
+    const makeChip = (key, label, count, extraClass) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "gap-chip" + (extraClass ? " " + extraClass : "") + (activeGap === key ? " active" : "");
+      chip.title = activeGap === key ? "Click to clear this filter" : "Click to show only these parts";
+      const n = document.createElement("strong");
+      n.textContent = count;
+      chip.append(n, ` ${label}`);
+      chip.addEventListener("click", () => {
+        activeGap = activeGap === key ? "" : key;
+        applyFilters();
+      });
+      return chip;
+    };
+
+    GAPS.forEach(g => gapSummary.appendChild(makeChip(g.key, g.label, scope.filter(g.test).length)));
+    gapSummary.appendChild(makeChip("draft", "Draft to review", scope.filter(hasDraft).length, "draft"));
+
+    const eolLabel = document.createElement("label");
+    eolLabel.className = "gap-eol-toggle";
+    const eolBox = document.createElement("input");
+    eolBox.type = "checkbox";
+    eolBox.checked = includeEol;
+    eolBox.addEventListener("change", () => { includeEol = eolBox.checked; applyFilters(); });
+    eolLabel.append(eolBox, " Include EOL parts");
+    gapSummary.appendChild(eolLabel);
+
+    const orphans = unassignedCadFiles().length;
+    if (orphans) {
+      const note = document.createElement("span");
+      note.className = "gap-note";
+      note.textContent = `${orphans} file${orphans === 1 ? "" : "s"} in cad/ not assigned to any part`;
+      note.title = "Open a part's Edit form to assign one of these files to it.";
+      gapSummary.appendChild(note);
+    }
+  }
+
+  // Read-only rendering of a pending draft (table row + edit form).
+  function buildDraftPreview(draft) {
+    const box = document.createElement("div");
+    box.className = "draft-preview";
+    if (draft.description) {
+      const desc = document.createElement("p");
+      desc.textContent = draft.description;
+      box.appendChild(desc);
+    }
+    if (draft.specs) {
+      const list = document.createElement("dl");
+      Object.entries(draft.specs).forEach(([label, value]) => {
+        const dt = document.createElement("dt");
+        dt.textContent = label;
+        const dd = document.createElement("dd");
+        dd.textContent = value;
+        list.append(dt, dd);
+      });
+      box.appendChild(list);
+    }
+    return box;
+  }
+
+  // Approve moves the draft into the live fields (which is what publishes
+  // it — the storefront never reads `draft`); discard just drops it.
+  async function resolveDraft(code, approve) {
+    const idx = products.findIndex(p => p.code === code);
+    if (idx < 0 || !products[idx].draft) return;
+    if (!approve && !confirm(`Discard the draft for ${code}?`)) return;
+
+    const snapshot = products.slice();
+    const next = { ...products[idx] };
+    const draft = next.draft;
+    delete next.draft;
+    if (approve) {
+      if (draft.description) next.description = draft.description;
+      if (draft.specs) next.specs = { ...(next.specs || {}), ...draft.specs };
+    }
+    products[idx] = orderKeys(next);
+
+    try {
+      await persistProducts();
+    } catch (err) {
+      products = snapshot;
+      showToast("Failed to write products.json: " + err.message, "error");
+      return;
+    }
+    applyFilters();
+    showToast(approve ? `${code} draft approved.` : `${code} draft discarded.`);
+  }
+
   function populateCategoryFilter() {
     categoryFilter.innerHTML = `<option value="">All Categories</option>`;
     categories.forEach(c => {
@@ -177,6 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
   sortSelect.addEventListener("change", applyFilters);
 
   function applyFilters() {
+    renderSummary();
     renderTable(searchInput.value, categoryFilter.value, sortSelect.value);
   }
 
@@ -185,6 +356,10 @@ document.addEventListener("DOMContentLoaded", () => {
     tbody.innerHTML = "";
 
     let filtered = products.filter(p => {
+      // A completeness filter follows the same EOL scope as the counts above
+      // it, so a chip's number always equals the rows it shows.
+      if (activeGap && !includeEol && p.eol) return false;
+      if (!matchesGap(p, activeGap)) return false;
       if (categoryValue && p.category !== categoryValue) return false;
       if (!q) return true;
       return (
@@ -231,6 +406,49 @@ document.addEventListener("DOMContentLoaded", () => {
       const eolTd = document.createElement("td");
       eolTd.textContent = p.eol ? "EOL" : "";
 
+      // Status: the CAD state always, then one chip per remaining gap.
+      const statusTd = document.createElement("td");
+      statusTd.className = "status-cell";
+      const addChip = (text, kind, title) => {
+        const chip = document.createElement("span");
+        chip.className = `chip ${kind}`;
+        chip.textContent = text;
+        if (title) chip.title = title;
+        statusTd.appendChild(chip);
+      };
+      const cad = cadStatus(p);
+      if (cad === "ok") {
+        addChip("CAD", "ok", Array.isArray(p.cad) && p.cad.length ? p.cad.join(", ") : "Found in cad/");
+      } else if (cad === "na") {
+        addChip("CAD n/a", "na", "Marked as not needing a CAD file");
+      } else {
+        addChip("No CAD", "missing", Array.isArray(p.cad) && p.cad.length
+          ? "Listed file(s) not found in cad/: " + p.cad.filter(f => !cadFiles.has(f)).join(", ")
+          : `Expected cad/${p.code}.step`);
+      }
+      GAPS.filter(g => g.key !== "cad" && g.test(p)).forEach(g => addChip(g.label, "gap"));
+      if (hasDraft(p)) addChip("Draft", "draft", "Has drafted content waiting for review");
+
+      // Reviewing drafts: show the drafted text inline with approve/discard.
+      if (activeGap === "draft" && hasDraft(p)) {
+        const review = buildDraftPreview(p.draft);
+        const reviewActions = document.createElement("div");
+        reviewActions.className = "draft-actions";
+        const approveBtn = document.createElement("button");
+        approveBtn.type = "button";
+        approveBtn.className = "row-btn approve";
+        approveBtn.textContent = "Approve";
+        approveBtn.addEventListener("click", () => resolveDraft(p.code, true));
+        const discardBtn = document.createElement("button");
+        discardBtn.type = "button";
+        discardBtn.className = "row-btn danger";
+        discardBtn.textContent = "Discard";
+        discardBtn.addEventListener("click", () => resolveDraft(p.code, false));
+        reviewActions.append(approveBtn, discardBtn);
+        review.appendChild(reviewActions);
+        nameTd.appendChild(review);
+      }
+
       const actionsTd = document.createElement("td");
       actionsTd.className = "actions-cell";
 
@@ -249,7 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
       actionsTd.appendChild(editBtn);
       actionsTd.appendChild(delBtn);
 
-      tr.append(imgTd, codeTd, nameTd, catTd, priceTd, moqTd, eolTd, actionsTd);
+      tr.append(imgTd, codeTd, nameTd, catTd, priceTd, moqTd, eolTd, statusTd, actionsTd);
       tbody.appendChild(tr);
     });
   }
@@ -323,7 +541,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="form-row">
             <label>Minimum Order Quantity (MOQ)</label>
-            <div class="field-hint">Customers can only order in multiples of this amount (e.g. screws sold in bags of 100).</div>
+            <div class="field-hint">Advisory only — the storefront warns when a quantity is below this (card, cart and Order Form export) but never blocks it. E.g. 100 for screws sold in bags of 100.</div>
             <input name="moq" type="number" min="1" step="1" value="${existing && existing.moq ? existing.moq : 1}">
           </div>
           <div class="form-row checkbox-row">
@@ -334,6 +552,28 @@ document.addEventListener("DOMContentLoaded", () => {
             <label>Description</label>
             <div class="field-hint">Shown on the part's detail page, above the specs table.</div>
             <textarea name="description" rows="3">${existing && existing.description ? existing.description : ""}</textarea>
+          </div>
+          <div class="form-row" id="draft-row" hidden>
+            <label>Draft waiting for review</label>
+            <div class="field-hint">Drafted content — not visible on the storefront. "Use draft" copies it into Description / Specs so you can edit it; it goes live when you press Save.</div>
+            <div id="draft-box"></div>
+            <div class="draft-actions">
+              <button type="button" id="draft-use" class="secondary-btn">Use draft</button>
+              <button type="button" id="draft-discard" class="row-btn danger">Discard draft</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>CAD Files</label>
+            <div class="field-hint">Leave the list empty to use <code>cad/&lt;code&gt;.step</code> automatically. Add files here when the names don't match the code (left/right pairs, "_New" revisions…) — the storefront then downloads exactly these.</div>
+            <div id="cad-state" class="cad-state"></div>
+            <div id="cad-list"></div>
+            <div class="cad-add-row">
+              <input id="cad-add-input" type="text" list="cad-file-options" placeholder="Type to search files in cad/…" autocomplete="off">
+              <datalist id="cad-file-options"></datalist>
+              <button type="button" id="cad-add-btn" class="secondary-btn">Add</button>
+            </div>
+            <label class="cad-na-label"><input name="cadNA" type="checkbox" ${existing && existing.cadNA ? "checked" : ""}> No CAD needed for this part</label>
+            <div class="field-hint">For bundles, cables and the like: hides the download button on the storefront and stops the part counting as "No CAD".</div>
           </div>
           <div class="form-row">
             <label>Main Image</label>
@@ -386,6 +626,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const writable = await handle.createWritable();
       await writable.write(file);
       await writable.close();
+      imgFiles.add(filename);   // keep the completeness check in step with disk
     }
 
     async function readImageFile(filename) {
@@ -534,15 +775,117 @@ document.addEventListener("DOMContentLoaded", () => {
       const row = document.createElement("div");
       row.className = "spec-row";
       row.innerHTML = `
-        <input type="text" class="spec-label" placeholder="Label (e.g. Material)" value="${label || ""}">
-        <input type="text" class="spec-value" placeholder="Value (e.g. Aluminum)" value="${value || ""}">
+        <input type="text" class="spec-label" placeholder="Label (e.g. Material)">
+        <input type="text" class="spec-value" placeholder="Value (e.g. Aluminum)">
         <button type="button" class="row-btn danger spec-remove">Remove</button>
       `;
+      // Set through the DOM, not the markup, so quotes in a value survive.
+      row.querySelector(".spec-label").value = label || "";
+      row.querySelector(".spec-value").value = value || "";
       row.querySelector(".spec-remove").addEventListener("click", () => row.remove());
       specsRows.appendChild(row);
     }
     specsEntries.forEach(([label, value]) => addSpecRow(label, value));
     overlay.querySelector("#add-spec-row").addEventListener("click", () => addSpecRow("", ""));
+
+    // ─── Draft review ───────────────────────────────────────────
+    // A draft stays on the product untouched unless it is used or discarded
+    // here — an unrelated edit must not silently publish or lose it.
+    const draftRow = overlay.querySelector("#draft-row");
+    let draftResolved = false;
+    if (existing && hasDraft(existing)) {
+      draftRow.hidden = false;
+      overlay.querySelector("#draft-box").appendChild(buildDraftPreview(existing.draft));
+
+      overlay.querySelector("#draft-use").addEventListener("click", () => {
+        const draft = existing.draft;
+        if (draft.description) form.querySelector("textarea[name=description]").value = draft.description;
+        Object.entries(draft.specs || {}).forEach(([label, value]) => {
+          const match = Array.from(specsRows.querySelectorAll(".spec-row"))
+            .find(row => row.querySelector(".spec-label").value.trim() === label);
+          if (match) match.querySelector(".spec-value").value = value;
+          else addSpecRow(label, value);
+        });
+        draftResolved = true;
+        dirty = true;
+        draftRow.hidden = true;
+        showToast("Draft copied into the form — review it, then Save.");
+      });
+
+      overlay.querySelector("#draft-discard").addEventListener("click", () => {
+        draftResolved = true;
+        dirty = true;
+        draftRow.hidden = true;
+        showToast("Draft will be discarded when you Save.");
+      });
+    }
+
+    // ─── CAD files ──────────────────────────────────────────────
+    const cadStateEl   = overlay.querySelector("#cad-state");
+    const cadListEl    = overlay.querySelector("#cad-list");
+    const cadAddInput  = overlay.querySelector("#cad-add-input");
+    const cadOptions   = overlay.querySelector("#cad-file-options");
+    const cadNaBox     = form.querySelector("input[name=cadNA]");
+    let pendingCad = existing && Array.isArray(existing.cad) ? [...existing.cad] : [];
+
+    // Unassigned files first — those are the ones most likely wanted.
+    const orphanCad = new Set(unassignedCadFiles());
+    [...orphanCad, ...[...cadFiles].filter(f => !orphanCad.has(f)).sort((a, b) => a.localeCompare(b))]
+      .forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        if (orphanCad.has(name)) opt.label = "unassigned";
+        cadOptions.appendChild(opt);
+      });
+
+    function renderCad() {
+      const state = cadStatus({ code: getCurrentCode(), cad: pendingCad, cadNA: cadNaBox.checked });
+      const text = {
+        na:      "Not needed — excluded from the missing-CAD list.",
+        ok:      pendingCad.length ? "All listed files found in cad/." : `Found cad/${getCurrentCode()}.step automatically.`,
+        missing: pendingCad.length ? "A listed file is not in cad/." : "No CAD file found for this part yet.",
+      }[state];
+      cadStateEl.textContent = text;
+      cadStateEl.className = `cad-state ${state}`;
+
+      cadListEl.innerHTML = "";
+      pendingCad.forEach((filename, idx) => {
+        const row = document.createElement("div");
+        row.className = "photo-row";
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "photo-filename" + (cadFiles.has(filename) ? "" : " not-found");
+        nameSpan.textContent = cadFiles.has(filename) ? filename : `${filename} (not in cad/)`;
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "row-btn danger";
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", () => {
+          pendingCad.splice(idx, 1);
+          dirty = true;
+          renderCad();
+        });
+        row.append(nameSpan, removeBtn);
+        cadListEl.appendChild(row);
+      });
+    }
+
+    function addCadFile() {
+      const name = cadAddInput.value;   // not trimmed: some filenames really do contain odd spaces
+      if (!name) return;
+      if (!cadFiles.has(name)) { showToast(`"${name}" is not a file in cad/`, "error"); return; }
+      if (pendingCad.includes(name)) { showToast("That file is already listed", "error"); return; }
+      pendingCad.push(name);
+      cadAddInput.value = "";
+      dirty = true;
+      renderCad();
+    }
+    overlay.querySelector("#cad-add-btn").addEventListener("click", addCadFile);
+    cadAddInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); addCadFile(); }   // don't submit the whole form
+    });
+    cadNaBox.addEventListener("change", renderCad);
+    codeInput.addEventListener("input", renderCad);
+    renderCad();
 
     // ─── Closing the form ───────────────────────────────────────
     // Anything that can throw away typed-in work asks first. The backdrop also
@@ -609,12 +952,21 @@ document.addEventListener("DOMContentLoaded", () => {
       saveBtn.disabled = true;
       saveBtn.textContent = "Saving…";
 
-      const product = { code, name, category, price, weight, moq };
-      if (subCategory) product.subCategory = subCategory;
-      if (eol) product.eol = true;
-      if (description) product.description = description;
-      if (Object.keys(specs).length) product.specs = specs;
-      if (pendingPhotos.length) product.photos = pendingPhotos;
+      // Start from the stored product so fields this form doesn't edit
+      // (a pending draft, anything added later) are carried over, then set
+      // or drop each optional field explicitly.
+      const cadNA = fd.get("cadNA") === "on";
+      const merged = { ...(existing || {}), code, name, category, price, weight, moq };
+      const setOrDrop = (key, value, keep) => { if (keep) merged[key] = value; else delete merged[key]; };
+      setOrDrop("subCategory", subCategory, !!subCategory);
+      setOrDrop("eol", true, eol);
+      setOrDrop("description", description, !!description);
+      setOrDrop("specs", specs, Object.keys(specs).length > 0);
+      setOrDrop("photos", pendingPhotos, pendingPhotos.length > 0);
+      setOrDrop("cad", pendingCad, pendingCad.length > 0);
+      setOrDrop("cadNA", true, cadNA);
+      if (draftResolved) delete merged.draft;
+      const product = orderKeys(merged);
 
       // Keep a snapshot so a failed write can't leave the table showing a
       // change that never reached disk.

@@ -908,6 +908,9 @@
       "Gear Ratio": "1:90",
       "Notes": "Single motor"
     },
+    "cad": [
+      "DC-Motor-Encorder-logo.STEP"
+    ],
     "draft": {
       "description": "TT-format encoder motor with a metal 1:90 gearbox. Works from 3V to 12V, with a no-load speed of 213 RPM at 6V. Sold as a single motor."
     }

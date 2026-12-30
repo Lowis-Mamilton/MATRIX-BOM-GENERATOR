@@ -193,7 +193,7 @@
       "Chinese Name": "MATRIX R4 Controller Set"
     },
     "cad": [
-      "MA-000.STEP"
+      "MA000.STEP"
     ],
     "draft": {
       "description": "MATRIX R4 main controller, supplied as a controller set."
@@ -702,6 +702,9 @@
   },
   {
     "code": "MS-018V2-JST",
+    "cad": [
+      "MS-018V2.STEP"
+    ],
     "name": "MATRIX Line Tracer 10CH Pack V2(JST)",
     "category": "SENSOR",
     "subCategory": "IIC",
@@ -716,6 +719,9 @@
   },
   {
     "code": "MS-018V2-RJ12",
+    "cad": [
+      "MS-018V2.STEP"
+    ],
     "name": "MATRIX Line Tracer 10CH Pack (RJ12)",
     "category": "SENSOR",
     "subCategory": "IIC",
@@ -730,6 +736,9 @@
   },
   {
     "code": "MS-010V2-JST",
+    "cad": [
+      "MS10.STEP"
+    ],
     "name": "M-Vision Cam with Type-C Cable Pack V2(JST)",
     "category": "SENSOR",
     "subCategory": "UART",
@@ -748,6 +757,9 @@
   },
   {
     "code": "MS-010V2-RJ12",
+    "cad": [
+      "MS10.STEP"
+    ],
     "name": "M-Vision Cam with Type-C Cable Pack V2(RJ12)",
     "category": "SENSOR",
     "subCategory": "UART",
@@ -874,6 +886,9 @@
   },
   {
     "code": "MRC-TB2-180-2P",
+    "cad": [
+      "MRC-TB2-180.STEP"
+    ],
     "name": "MATRIX RC Servo with Technic Brick Form 2-Pack",
     "category": "MOTOR",
     "subCategory": "SERVO",
@@ -976,6 +991,9 @@
   },
   {
     "code": "MTT-SG001",
+    "cad": [
+      "TT Motor.step"
+    ],
     "name": "MATRIX TT Motor",
     "category": "MOTOR",
     "subCategory": "TT",
@@ -3793,6 +3811,9 @@
   },
   {
     "code": "11-2501",
+    "cad": [
+      "m2 nut.step"
+    ],
     "name": "Nut M2 (Nickel-plated) - Compatible with : SCREWM2X10",
     "category": "NUT",
     "price": 100,
@@ -3861,6 +3882,9 @@
   },
   {
     "code": "11-3501",
+    "cad": [
+      "m3 nut.step"
+    ],
     "name": "Nut M3 (Nickel-plated) - Compatible with SCREWM3X2.3",
     "category": "NUT",
     "price": 100,
@@ -4123,6 +4147,9 @@
   },
   {
     "code": "ME12DC-0001-BK",
+    "cad": [
+      "ME12DC-0001.STEP"
+    ],
     "name": "MATRIX 12V DC High Torque Encoder Motor with Cable & Brackets",
     "category": "MOTOR",
     "price": 2200,
@@ -4311,6 +4338,9 @@
   },
   {
     "code": "SCREWM3X10",
+    "cad": [
+      "m3-10screw.step"
+    ],
     "name": "Screw M3*10 (Nickel-plated) for Line Tracking Sensor",
     "category": "SCREW",
     "price": 100,
@@ -4582,6 +4612,9 @@
   },
   {
     "code": "28015",
+    "cad": [
+      "HC-SR04.step"
+    ],
     "name": "PING Ultrasonic Distance Sensor",
     "category": "SENSOR",
     "subCategory": "DIGITAL",
@@ -4652,6 +4685,9 @@
   },
   {
     "code": "MS-010",
+    "cad": [
+      "MS10.STEP"
+    ],
     "name": "M-Vision AI Cam",
     "category": "SENSOR",
     "subCategory": "UART",

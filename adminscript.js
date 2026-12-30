@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Every write of a product goes through this so the keys land in one
   // stable order, and so fields the form doesn't know about survive.
   const KEY_ORDER = [
-    "code", "name", "category", "subCategory", "price", "weight", "moq", "eol",
+    "code", "name", "category", "subCategory", "price", "weight", "pack", "moq", "eol",
     "description", "specs", "photos", "cad", "cadNA", "draft",
   ];
   function orderKeys(obj) {
@@ -540,8 +540,13 @@ document.addEventListener("DOMContentLoaded", () => {
             <input name="weight" type="number" min="0" step="1" value="${existing ? existing.weight : 200}" required>
           </div>
           <div class="form-row">
+            <label>Pieces per Pack</label>
+            <div class="field-hint">How many pieces one unit contains. Price, weight, MOQ and cart quantities all count units. E.g. 100 for screws sold in bags of 100; 1 for parts sold individually.</div>
+            <input name="pack" type="number" min="1" step="1" value="${existing && existing.pack ? existing.pack : 1}">
+          </div>
+          <div class="form-row">
             <label>Minimum Order Quantity (MOQ)</label>
-            <div class="field-hint">Advisory only — the storefront warns when a quantity is below this (card, cart and Order Form export) but never blocks it. E.g. 100 for screws sold in bags of 100.</div>
+            <div class="field-hint">Advisory only — the storefront warns when a quantity is below this (card, cart and Order Form export) but never blocks it. Counted in packs, so a bag of 100 screws has MOQ 1.</div>
             <input name="moq" type="number" min="1" step="1" value="${existing && existing.moq ? existing.moq : 1}">
           </div>
           <div class="form-row checkbox-row">
@@ -931,6 +936,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const price = Number(fd.get("price"));
       const weight = Number(fd.get("weight"));
       const moq = Number(fd.get("moq")) || 1;
+      const pack = Math.floor(Number(fd.get("pack"))) || 1;
       const eol = fd.get("eol") === "on";
       const description = fd.get("description").trim();
 
@@ -959,6 +965,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const merged = { ...(existing || {}), code, name, category, price, weight, moq };
       const setOrDrop = (key, value, keep) => { if (keep) merged[key] = value; else delete merged[key]; };
       setOrDrop("subCategory", subCategory, !!subCategory);
+      setOrDrop("pack", pack, pack > 1);
       setOrDrop("eol", true, eol);
       setOrDrop("description", description, !!description);
       setOrDrop("specs", specs, Object.keys(specs).length > 0);

@@ -879,6 +879,7 @@
     "subCategory": "SERVO",
     "price": 1150,
     "weight": 200,
+    "pack": 2,
     "moq": 1,
     "specs": {
       "Chinese Name": "MATRIX 科技磚伺服馬達2入組",
@@ -918,6 +919,7 @@
     "subCategory": "TT",
     "price": 1300,
     "weight": 200,
+    "pack": 2,
     "moq": 1,
     "specs": {
       "Chinese Name": "MATRIX TT 金屬齒輪編碼器馬達附 支架 (左右一組)",
@@ -956,6 +958,7 @@
     "subCategory": "TT",
     "price": 900,
     "weight": 200,
+    "pack": 2,
     "moq": 1,
     "specs": {
       "Chinese Name": "MATRIX TT 金屬齒輪馬達附支架 (左 右一組)",
@@ -992,6 +995,7 @@
     "subCategory": "TT",
     "price": 400,
     "weight": 200,
+    "pack": 2,
     "moq": 1,
     "description": "The dual-shaft motor has a shaft on both sides of the body, so an encoder disc can be fitted — a single-shaft motor cannot take one.",
     "specs": {
@@ -1192,6 +1196,7 @@
     "category": "L SHAPED BEAM",
     "price": 180,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "L型樑 - 3孔",
@@ -1213,6 +1218,7 @@
     "category": "L SHAPED BEAM",
     "price": 200,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "L型樑 - 5孔",
@@ -1234,6 +1240,7 @@
     "category": "L SHAPED BEAM",
     "price": 220,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "L型樑 - 7孔",
@@ -1255,6 +1262,7 @@
     "category": "L SHAPED BEAM",
     "price": 240,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "L型樑 - 9孔",
@@ -1276,6 +1284,7 @@
     "category": "L SHAPED BEAM",
     "price": 400,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "L型樑 - 21孔",
@@ -1297,6 +1306,7 @@
     "category": "L SHAPED BEAM",
     "price": 500,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "L型樑 - 29孔",
@@ -1318,6 +1328,7 @@
     "category": "L SHAPED BEAM",
     "price": 600,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "L型樑 - 37孔",
@@ -1339,6 +1350,7 @@
     "category": "L SHAPED BEAM",
     "price": 500,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "XL L型樑 - 13孔",
@@ -1360,6 +1372,7 @@
     "category": "L SHAPED BEAM",
     "price": 550,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "XL L型樑 - 17孔",
@@ -1381,6 +1394,7 @@
     "category": "L SHAPED BEAM",
     "price": 700,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "XL L型樑 - 21孔",
@@ -1402,6 +1416,7 @@
     "category": "L SHAPED BEAM",
     "price": 900,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "XL L型樑 - 29孔",
@@ -1423,6 +1438,7 @@
     "category": "L SHAPED BEAM",
     "price": 950,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "XL L型樑 - 37孔",
@@ -1444,6 +1460,7 @@
     "category": "L SHAPED BEAM",
     "price": 1250,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "XL L型樑 - 49孔",
@@ -1465,6 +1482,7 @@
     "category": "FLAT BEAM",
     "price": 140,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "平樑 - 3孔",
@@ -1486,6 +1504,7 @@
     "category": "FLAT BEAM",
     "price": 160,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "平樑 - 5孔",
@@ -1507,6 +1526,7 @@
     "category": "FLAT BEAM",
     "price": 180,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "平樑 - 7孔",
@@ -1528,6 +1548,7 @@
     "category": "FLAT BEAM",
     "price": 200,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "平樑 - 9孔",
@@ -1549,6 +1570,7 @@
     "category": "FLAT BEAM",
     "price": 220,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "平樑 - 11孔",
@@ -1570,6 +1592,7 @@
     "category": "GUSSET PLATE",
     "price": 150,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "接合平板 - 3x3孔",
@@ -1591,6 +1614,7 @@
     "category": "GUSSET PLATE",
     "price": 180,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "接合平板 - 3x5孔",
@@ -1612,6 +1636,7 @@
     "category": "GUSSET PLATE",
     "price": 200,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "接合平板 - 3x7孔",
@@ -1633,6 +1658,7 @@
     "category": "GUSSET PLATE",
     "price": 220,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "接合平板 - 3x9孔",
@@ -1654,6 +1680,7 @@
     "category": "GUSSET PLATE",
     "price": 240,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "接合平板 - 5x5孔",
@@ -1675,6 +1702,7 @@
     "category": "GUSSET PLATE",
     "price": 800,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "接合平板 - 9x21孔",
@@ -1696,6 +1724,7 @@
     "category": "C SHAPED BEAM",
     "price": 300,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "C型樑 - 5孔",
@@ -1718,6 +1747,7 @@
     "category": "C SHAPED BEAM",
     "price": 320,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "C型樑 - 9孔",
@@ -1740,6 +1770,7 @@
     "category": "C SHAPED BEAM",
     "price": 600,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "C型樑 - 13孔",
@@ -1762,6 +1793,7 @@
     "category": "C SHAPED BEAM",
     "price": 650,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "C型樑 - 17孔",
@@ -1784,6 +1816,7 @@
     "category": "C SHAPED BEAM",
     "price": 700,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "C型樑 - 21孔",
@@ -1806,6 +1839,7 @@
     "category": "C SHAPED BEAM",
     "price": 750,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "C型樑 - 29孔",
@@ -1828,6 +1862,7 @@
     "category": "C SHAPED BEAM",
     "price": 1100,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "C型樑 - 37孔",
@@ -1850,6 +1885,7 @@
     "category": "C SHAPED BEAM",
     "price": 1200,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "C型樑 - 49孔",
@@ -1872,6 +1908,7 @@
     "category": "C SHAPED BEAM",
     "price": 1300,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "XL C型樑 - 39孔",
@@ -1894,6 +1931,7 @@
     "category": "C SHAPED BEAM",
     "price": 1400,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "XL C型樑 - 47孔",
@@ -1916,6 +1954,7 @@
     "category": "C SHAPED BEAM",
     "price": 1500,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "厚2mm XL C型樑 - 232mm",
@@ -1936,6 +1975,7 @@
     "category": "C SHAPED BEAM",
     "price": 1800,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "厚2mm XL C型樑 - 296mm",
@@ -1956,6 +1996,7 @@
     "category": "C SHAPED BEAM",
     "price": 2000,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "厚2mm XL C型樑 - 424mm",
@@ -1976,6 +2017,7 @@
     "category": "BEAM JOINER",
     "price": 280,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "樑接合件 - 1D",
@@ -1997,6 +2039,7 @@
     "category": "BEAM JOINER",
     "price": 300,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "樑接合件 - 2D",
@@ -2018,6 +2061,7 @@
     "category": "BEAM JOINER",
     "price": 320,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "樑接合件 - 3D",
@@ -2040,6 +2084,7 @@
     "category": "BEAM JOINER",
     "price": 350,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "XL 樑接合件 - 1D",
@@ -2062,6 +2107,7 @@
     "category": "BEAM JOINER",
     "price": 500,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "XL 樑接合件 - 2D",
@@ -2084,6 +2130,7 @@
     "category": "BEAM JOINER",
     "price": 800,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "XL 樑接合件 - 3D",
@@ -2106,6 +2153,7 @@
     "category": "SPECIAL PLATE",
     "price": 210,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "6-8-10 三角平板",
@@ -2122,6 +2170,7 @@
     "category": "FLANGED PLATE",
     "price": 200,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "折邊平板 - 3x3孔",
@@ -2144,6 +2193,7 @@
     "category": "FLANGED PLATE",
     "price": 400,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "折邊平板 - 3x5孔",
@@ -2166,6 +2216,7 @@
     "category": "FLANGED PLATE",
     "price": 215,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "折邊平板 - 3x7孔",
@@ -2188,6 +2239,7 @@
     "category": "FLANGED PLATE",
     "price": 275,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "折邊平板 - 3x9孔",
@@ -2210,6 +2262,7 @@
     "category": "D SHAFT",
     "price": 40,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "4mm D型軸 - 28mm",
@@ -2227,6 +2280,7 @@
     "category": "D SHAFT",
     "price": 80,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "4mm D型軸 - 52mm",
@@ -2244,6 +2298,7 @@
     "category": "D SHAFT",
     "price": 120,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "4mm D型軸 - 80mm",
@@ -2261,6 +2316,7 @@
     "category": "D SHAFT",
     "price": 180,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "4mm D型軸 - 132mm",
@@ -2278,6 +2334,7 @@
     "category": "D SHAFT",
     "price": 220,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "4mm D型軸 - 160mm",
@@ -2295,6 +2352,7 @@
     "category": "D SHAFT",
     "price": 220,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "4mm D型軸 - 164mm",
@@ -2312,6 +2370,7 @@
     "category": "D SHAFT",
     "price": 400,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "4mm D型軸 - 280mm",
@@ -2329,6 +2388,7 @@
     "category": "D SHAFT",
     "price": 400,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "6mm D型軸 - 30mm",
@@ -2344,6 +2404,7 @@
     "category": "D SHAFT",
     "price": 700,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "6mm D型軸 - 50mm",
@@ -2359,6 +2420,7 @@
     "category": "D SHAFT",
     "price": 1000,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "6mm D型軸 - 80mm",
@@ -2374,6 +2436,7 @@
     "category": "D SHAFT",
     "price": 1500,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "6mm D型軸 - 160mm",
@@ -2389,6 +2452,7 @@
     "category": "D SHAFT",
     "price": 2000,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "6mm D型軸 - 300mm",
@@ -2404,6 +2468,7 @@
     "category": "JOINER & COLLAR",
     "price": 120,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4軸套 4mm孔",
@@ -2424,6 +2489,7 @@
     "category": "JOINER & COLLAR",
     "price": 120,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4軸延長器 4mm-4mm",
@@ -2444,6 +2510,7 @@
     "category": "JOINER & COLLAR",
     "price": 120,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4軸轉接器 4mm-6mm",
@@ -2464,6 +2531,7 @@
     "category": "JOINER & COLLAR",
     "price": 250,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4軸轉接器 4mm-TT馬達",
@@ -2479,6 +2547,7 @@
     "category": "JOINER & COLLAR",
     "price": 120,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4軸套 6mm孔",
@@ -2494,6 +2563,7 @@
     "category": "JOINER & COLLAR",
     "price": 200,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4軸延長器 6mm-6mm",
@@ -2509,6 +2579,7 @@
     "category": "JOINER & COLLAR",
     "price": 500,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4 接合塊 - 3孔",
@@ -2524,6 +2595,7 @@
     "category": "HUB",
     "price": 120,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "平輪螺帽 4mm孔",
@@ -2543,6 +2615,7 @@
     "category": "HUB",
     "price": 350,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4軸盤 4mm孔",
@@ -2563,6 +2636,7 @@
     "category": "HUB",
     "price": 350,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4輪轂 4mm孔",
@@ -2583,6 +2657,7 @@
     "category": "HUB",
     "price": 120,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "平輪螺帽 6mm孔",
@@ -2602,6 +2677,7 @@
     "category": "HUB",
     "price": 350,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4軸盤 6mm孔",
@@ -2622,6 +2698,7 @@
     "category": "HUB",
     "price": 350,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4輪轂 6mm孔",
@@ -2642,6 +2719,7 @@
     "category": "HUB",
     "price": 1800,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "法籃球轴承 6mm x14mm x5mm",
@@ -2657,6 +2735,7 @@
     "category": "BEARING TUBE",
     "price": 120,
     "weight": 200,
+    "pack": 4,
     "moq": 2,
     "specs": {
       "Chinese Name": "15mm黃銅套筒 孔寬4mm",
@@ -2676,6 +2755,7 @@
     "category": "BEARING TUBE",
     "price": 200,
     "weight": 200,
+    "pack": 4,
     "moq": 2,
     "specs": {
       "Chinese Name": "30mm黃銅套筒 孔寬4mm",
@@ -2695,6 +2775,7 @@
     "category": "BEARING TUBE",
     "price": 120,
     "weight": 200,
+    "pack": 4,
     "moq": 2,
     "specs": {
       "Chinese Name": "15mm黃銅套筒 孔寬6mm",
@@ -2714,6 +2795,7 @@
     "category": "BEARING TUBE",
     "price": 150,
     "weight": 200,
+    "pack": 4,
     "moq": 2,
     "specs": {
       "Chinese Name": "30mm黃銅套筒 孔寬6mm",
@@ -2733,6 +2815,7 @@
     "category": "GEAR",
     "price": 900,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4 藍色塑膠齒輪 - 24齒",
@@ -2751,6 +2834,7 @@
     "category": "GEAR",
     "price": 1200,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4 藍色塑膠齒輪 - 40齒",
@@ -2769,6 +2853,7 @@
     "category": "GEAR",
     "price": 1500,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4 藍色塑膠齒輪 - 56齒",
@@ -2787,6 +2872,7 @@
     "category": "GEAR",
     "price": 800,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "金屬齒輪 - 24齒",
@@ -2804,6 +2890,7 @@
     "category": "GEAR",
     "price": 900,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "金屬齒輪 - 40齒",
@@ -2821,6 +2908,7 @@
     "category": "GEAR",
     "price": 1500,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "金屬齒輪 - 56齒",
@@ -2838,6 +2926,7 @@
     "category": "GEAR",
     "price": 2500,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "金屬齒輪 - 104齒",
@@ -2960,6 +3049,7 @@
     "category": "LINEAR SLIDE",
     "price": 200,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "塑膠齒帶 - 7孔",
@@ -2979,6 +3069,7 @@
     "category": "LINEAR SLIDE",
     "price": 250,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "塑膠滑軌 - 3孔",
@@ -3034,6 +3125,7 @@
     "category": "LEADSCREW",
     "price": 500,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "螺桿 128mm",
@@ -3049,6 +3141,7 @@
     "category": "LEADSCREW",
     "price": 600,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "螺桿 256mm",
@@ -3064,6 +3157,7 @@
     "category": "LEADSCREW",
     "price": 150,
     "weight": 200,
+    "pack": 6,
     "moq": 1,
     "specs": {
       "Chinese Name": "螺桿固定座 方形螺帽",
@@ -3079,6 +3173,7 @@
     "category": "WHEEL",
     "price": 100,
     "weight": 200,
+    "pack": 2,
     "moq": 1,
     "specs": {
       "Chinese Name": "48mm 滾輪",
@@ -3095,6 +3190,7 @@
     "category": "WHEEL",
     "price": 900,
     "weight": 200,
+    "pack": 2,
     "moq": 1,
     "specs": {
       "Chinese Name": "96mm 輪子 - M3孔",
@@ -3114,6 +3210,7 @@
     "category": "WHEEL",
     "price": 600,
     "weight": 200,
+    "pack": 2,
     "moq": 1,
     "specs": {
       "Chinese Name": "79mm 越野輪",
@@ -3152,6 +3249,7 @@
     "category": "WHEEL",
     "price": 800,
     "weight": 200,
+    "pack": 2,
     "moq": 1,
     "specs": {
       "Chinese Name": "萬向輪（兩顆一組）6mm",
@@ -3167,6 +3265,7 @@
     "category": "WHEEL",
     "price": 500,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "100mm Aluminium麥克歐姆輪 (4顆 一組)",
@@ -3182,6 +3281,7 @@
     "category": "WHEEL",
     "price": 6000,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "203mm Aluminium麥克歐姆輪 (4顆 一組)",
@@ -3197,6 +3297,7 @@
     "category": "WHEEL",
     "price": 2800,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "麥克納姆輪組 (軸6mm) 100mm /4 顆一組",
@@ -3261,7 +3362,8 @@
     "category": "SCREW",
     "price": 400,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4 止付螺絲 - 4mm",
       "Length": "4mm",
@@ -3277,7 +3379,8 @@
     "category": "SCREW",
     "price": 400,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4六角圓頭螺絲 - 8mm",
       "Length": "8mm",
@@ -3293,7 +3396,8 @@
     "category": "SCREW",
     "price": 400,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4六角圓頭螺絲 - 12mm",
       "Length": "12mm",
@@ -3309,7 +3413,8 @@
     "category": "SCREW",
     "price": 400,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4六角圓頭螺絲 - 16mm",
       "Length": "16mm",
@@ -3325,7 +3430,8 @@
     "category": "SCREW",
     "price": 500,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4六角圓頭螺絲 - 20mm",
       "Length": "20mm",
@@ -3341,7 +3447,8 @@
     "category": "SCREW",
     "price": 500,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4六角圓頭螺絲 - 24mm",
       "Length": "24mm",
@@ -3357,7 +3464,8 @@
     "category": "SCREW",
     "price": 500,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4六角圓頭螺絲 - 40mm",
       "Length": "40mm",
@@ -3373,7 +3481,8 @@
     "category": "NUT",
     "price": 100,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4 螺帽",
       "Notes": "100 pcs / pack"
@@ -3388,7 +3497,8 @@
     "category": "NUT",
     "price": 200,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4 帶齒螺帽",
       "Notes": "100 pcs / pack"
@@ -3403,7 +3513,8 @@
     "category": "NUT",
     "price": 600,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4 尼龍防鬆六角螺帽",
       "Notes": "100 pcs / pack"
@@ -3418,7 +3529,8 @@
     "category": "NUT",
     "price": 125,
     "weight": 200,
-    "moq": 20,
+    "pack": 20,
+    "moq": 1,
     "specs": {
       "Chinese Name": "MATRIX快速插銷黑 - 電池盒專用",
       "Notes": "20 pcs / pack"
@@ -3433,7 +3545,8 @@
     "category": "NUT",
     "price": 125,
     "weight": 200,
-    "moq": 20,
+    "pack": 20,
+    "moq": 1,
     "description": "Joins 2 layers of structure.",
     "specs": {
       "Chinese Name": "MATRIX快速插銷黑 - 5mm",
@@ -3449,7 +3562,8 @@
     "category": "NUT",
     "price": 125,
     "weight": 200,
-    "moq": 20,
+    "pack": 20,
+    "moq": 1,
     "description": "Joins 3 layers of structure.",
     "specs": {
       "Chinese Name": "MATRIX快速插銷白 - 7mm",
@@ -3465,7 +3579,8 @@
     "category": "NUT",
     "price": 125,
     "weight": 200,
-    "moq": 20,
+    "pack": 20,
+    "moq": 1,
     "description": "Joins 1 layer of structure + spacer + Technic brick.",
     "specs": {
       "Chinese Name": "MATRIX快速插銷藍 - 12mm",
@@ -3481,7 +3596,8 @@
     "category": "NUT",
     "price": 125,
     "weight": 200,
-    "moq": 20,
+    "pack": 20,
+    "moq": 1,
     "description": "Compatible with Technic bricks.",
     "specs": {
       "Chinese Name": "樂高快速插銷黑-上座+下座",
@@ -3494,7 +3610,8 @@
     "category": "WASHER & SPACER",
     "price": 200,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4 尼龍墊圈",
       "Notes": "100 pcs / pack"
@@ -3509,7 +3626,8 @@
     "category": "WASHER & SPACER",
     "price": 200,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4 尼龍有肩墊圈",
       "Diameter": "10mm",
@@ -3526,6 +3644,7 @@
     "category": "WASHER & SPACER",
     "price": 100,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4六角柱-16mm",
@@ -3541,6 +3660,7 @@
     "category": "WASHER & SPACER",
     "price": 200,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4六角柱-32mm",
@@ -3556,6 +3676,7 @@
     "category": "WASHER & SPACER",
     "price": 120,
     "weight": 200,
+    "pack": 6,
     "moq": 10,
     "specs": {
       "Chinese Name": "塑膠墊片 - 4mm",
@@ -3574,6 +3695,7 @@
     "category": "WASHER & SPACER",
     "price": 100,
     "weight": 200,
+    "pack": 6,
     "moq": 10,
     "specs": {
       "Chinese Name": "塑膠墊片 - 8mm",
@@ -3607,6 +3729,7 @@
     "category": "POWER SUPPLY",
     "price": 500,
     "weight": 200,
+    "pack": 2,
     "moq": 1,
     "specs": {
       "Chinese Name": "Panasonic NCR18650B 3350mAh 有凸點 18650 充電電池 2顆/組 含 電池盒",
@@ -3622,6 +3745,7 @@
     "category": "JOINER & COLLAR",
     "price": 400,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "M4 TT轉接軸 4mm",
@@ -3637,6 +3761,7 @@
     "category": "JOINER & COLLAR",
     "price": 1150,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "輪軸固定圈(中心孔6mm)",
@@ -3652,7 +3777,8 @@
     "category": "SCREW",
     "price": 100,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺絲M2*10 (鍍鎳) MG90S用",
       "Previous Part No.": "SCREWM2X10",
@@ -3668,7 +3794,8 @@
     "category": "NUT",
     "price": 100,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺帽M2 (鍍鎳) - 搭配貨號: SCREWM2X10使用",
       "Previous Part No.": "SCREWM2X10NI",
@@ -3684,7 +3811,8 @@
     "category": "SCREW",
     "price": 200,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "圓頭十字螺絲M2.5X5mm (不鏽鋼) MG90S舵盤用",
       "Previous Part No.": "SCREWM2.5X4",
@@ -3700,7 +3828,8 @@
     "category": "SCREW",
     "price": 150,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺絲M3*5 (不鏽鋼) for 17-335MG 大伺服馬達用",
       "Previous Part No.": "SCREWM3X5",
@@ -3716,7 +3845,8 @@
     "category": "SCREW",
     "price": 100,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺絲M3*2.3 (鍍鎳) FOR 小藍TT馬達",
       "Previous Part No.": "SCREWM3X2.3",
@@ -3732,7 +3862,8 @@
     "category": "NUT",
     "price": 100,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺帽M3 (鍍鎳) - 搭配貨號: SCREWM3X2.3使用",
       "Previous Part No.": "SCREWM3X2.3NI",
@@ -3821,6 +3952,7 @@
     "category": "JOINER & COLLAR",
     "price": 400,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "球窩關節連桿 - 36mm",
@@ -3836,6 +3968,7 @@
     "category": "JOINER & COLLAR",
     "price": 800,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "球窩關節連桿 - 52mm",
@@ -3851,6 +3984,7 @@
     "category": "JOINER & COLLAR",
     "price": 1500,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "球窩關節連桿 - 68mm",
@@ -3866,6 +4000,7 @@
     "category": "JOINER & COLLAR",
     "price": 2000,
     "weight": 200,
+    "pack": 4,
     "moq": 1,
     "specs": {
       "Chinese Name": "球窩關節連桿 - 128mm",
@@ -4076,6 +4211,7 @@
     "category": "BRACKET & ACCESSORY",
     "price": 285,
     "weight": 200,
+    "pack": 2,
     "moq": 1,
     "specs": {
       "Chinese Name": "伺服馬達舵機盤(大)",
@@ -4096,7 +4232,8 @@
     "category": "SCREW",
     "price": 100,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺絲M1.6*10 (鍍鎳) FOR 超音波",
       "Notes": "100 pcs / pack"
@@ -4111,7 +4248,8 @@
     "category": "NUT",
     "price": 100,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺帽M1.6 (鍍鎳) - 搭配貨號: SCREW1.6X10使用",
       "Notes": "100 pcs / pack"
@@ -4126,7 +4264,8 @@
     "category": "SCREW",
     "price": 200,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺絲M2.5X5mm (鍍鎳) 樹莓派用",
       "Notes": "100 pcs / pack"
@@ -4141,7 +4280,8 @@
     "category": "NUT",
     "price": 200,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺帽M2.5 (鍍鎳) - 搭配貨號: 螺絲 M2.5X5mm使用",
       "Notes": "100 pcs / pack"
@@ -4156,7 +4296,8 @@
     "category": "SCREW",
     "price": 200,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M3六角螺絲-8mm",
       "Notes": "100 pcs / pack"
@@ -4171,7 +4312,8 @@
     "category": "SCREW",
     "price": 100,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺絲M3*10 (鍍鎳) for 循線感測器",
       "Notes": "100 pcs / pack"
@@ -4186,7 +4328,8 @@
     "category": "NUT",
     "price": 100,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺帽M3 (鍍鎳) - 搭配貨號: SCREWM3X10使用(馬達)",
       "Notes": "100 pcs / pack"
@@ -4201,7 +4344,8 @@
     "category": "SCREW",
     "price": 200,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4六角螺絲-4mm",
       "Notes": "100 pcs / pack"
@@ -4216,7 +4360,8 @@
     "category": "SCREW",
     "price": 100,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺絲M2.3X10(鍍鎳) FOR Matrix控制 器",
       "Notes": "100 pcs / pack"
@@ -4231,7 +4376,8 @@
     "category": "SCREW",
     "price": 100,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "M4螺絲 圓頭螺絲（M4*10）螺絲部 分長10MM",
       "Notes": "100 pcs / pack"
@@ -4246,7 +4392,8 @@
     "category": "SCREW",
     "price": 400,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "specs": {
       "Chinese Name": "螺絲M4*4 (止付)",
       "Notes": "100 pcs / pack"
@@ -4742,7 +4889,8 @@
     "category": "SCREW",
     "price": 0,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "eol": true
   },
   {
@@ -4751,7 +4899,8 @@
     "category": "SCREW",
     "price": 0,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "eol": true
   },
   {
@@ -4760,7 +4909,8 @@
     "category": "SCREW",
     "price": 0,
     "weight": 200,
-    "moq": 100,
+    "pack": 100,
+    "moq": 1,
     "eol": true
   },
   {
@@ -4770,7 +4920,8 @@
     "price": 0,
     "weight": 200,
     "eol": true,
-    "moq": 100
+    "pack": 100,
+    "moq": 1
   },
   {
     "code": "11-4604",
@@ -4779,7 +4930,8 @@
     "price": 0,
     "weight": 200,
     "eol": true,
-    "moq": 100
+    "pack": 100,
+    "moq": 1
   },
   {
     "code": "11-6000",
@@ -4787,7 +4939,8 @@
     "category": "NUT",
     "price": 125,
     "weight": 200,
-    "moq": 20,
+    "pack": 20,
+    "moq": 1,
     "eol": true
   },
   {
@@ -4796,7 +4949,8 @@
     "category": "NUT",
     "price": 125,
     "weight": 200,
-    "moq": 20,
+    "pack": 20,
+    "moq": 1,
     "eol": true
   },
   {
@@ -4805,7 +4959,8 @@
     "category": "NUT",
     "price": 125,
     "weight": 200,
-    "moq": 20,
+    "pack": 20,
+    "moq": 1,
     "eol": true
   },
   {
@@ -4814,7 +4969,8 @@
     "category": "NUT",
     "price": 125,
     "weight": 200,
-    "moq": 20,
+    "pack": 20,
+    "moq": 1,
     "eol": true
   },
   {
@@ -4823,7 +4979,8 @@
     "category": "NUT",
     "price": 125,
     "weight": 200,
-    "moq": 20,
+    "pack": 20,
+    "moq": 1,
     "eol": true
   },
   {

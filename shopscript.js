@@ -31,6 +31,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   // ─── Helpers ─────────────────────────────────────────────────
   const formatMoney = n => Number(n || 0).toLocaleString("en-US");
 
+  // Prices and quantities count sales units: a part with `pack` is sold,
+  // priced and ordered by the pack, never by the piece.
+  const isPack       = p => Number(p.pack) > 1;
+  const priceText    = p => `NT$${formatMoney(p.price)}${isPack(p) ? ` / pack of ${Number(p.pack)}` : ""}`;
+  const nameWithPack = p => isPack(p) ? `${p.name} (pack of ${Number(p.pack)})` : p.name;
+
   function getSelected()    { return productData.filter(p => p.qty > 0); }
   function getSubtotal()    { return getSelected().reduce((s, p) => s + p.price * p.qty, 0); }
   function getTotalWeight() { return getSelected().reduce((s, p) => s + p.weight * p.qty, 0); }
@@ -409,7 +415,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const priceEl = document.createElement("div");
     priceEl.className = "product-price" + (p.price === 0 ? " na" : "");
-    priceEl.textContent = p.price === 0 ? "Price on request" : `NT$${formatMoney(p.price)}`;
+    priceEl.textContent = p.price === 0 ? "Price on request" : priceText(p);
 
     const moqEl = document.createElement("div");
     moqEl.className = "moq-badge";
@@ -637,7 +643,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           <div class="product-code">${p.code}</div>
           <h1 class="detail-name">${p.name}</h1>
           ${p.description ? `<p class="detail-description">${p.description}</p>` : ""}
-          <div class="product-price${p.price === 0 ? " na" : ""}">${p.price === 0 ? "Price on request" : `NT$${formatMoney(p.price)}`}</div>
+          <div class="product-price${p.price === 0 ? " na" : ""}">${p.price === 0 ? "Price on request" : priceText(p)}</div>
           <div class="moq-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg> MOQ: ${p.moq}</div>
           <div class="quantity-control detail-qty">
             <button type="button" class="minus">−</button>
@@ -911,7 +917,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <img class="selected-item-img" src="img/${p.code}.png" alt="${p.code}">
         <div>
           <div class="sku">${p.code}</div>
-          <div class="name">${p.name}</div>
+          <div class="name">${nameWithPack(p)}</div>
           <div class="money">
             ${p.price === 0
               ? `${p.qty} × <span style="color:var(--text3)">Price on request</span>`
@@ -1218,7 +1224,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     : `<div style="width:36px;height:36px;display:inline-block;border:1px solid #ccc;font-size:9px;line-height:36px;color:#999;">No Img</div>`}
                 </td>
                 <td style="border:1px solid #000;padding:5px;text-align:center;">${p.code}</td>
-                <td style="border:1px solid #000;padding:5px;">${p.name}</td>
+                <td style="border:1px solid #000;padding:5px;">${nameWithPack(p)}</td>
                 <td style="border:1px solid #000;padding:5px;text-align:center;">${p.qty}</td>
                 <td style="border:1px solid #000;padding:5px;text-align:right;">NT$${formatMoney(p.price)}</td>
                 <td style="border:1px solid #000;padding:5px;text-align:right;">NT$${formatMoney(p.price * p.qty)}</td>
@@ -1327,7 +1333,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     : `<div style="width:40px;height:40px;display:inline-block;border:1px solid #ccc;font-size:9px;line-height:40px;color:#999;">No Img</div>`}
                 </td>
                 <td style="border:1px solid #000;padding:6px;text-align:center;">${p.code}</td>
-                <td style="border:1px solid #000;padding:6px;">${p.name}</td>
+                <td style="border:1px solid #000;padding:6px;">${nameWithPack(p)}</td>
                 <td style="border:1px solid #000;padding:6px;text-align:center;">${p.qty}</td>
               </tr>
             `).join("")}
@@ -1409,7 +1415,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             })],
           }),
           new TableCell({ children: [new Paragraph(p.code)] }),
-          new TableCell({ children: [new Paragraph(p.name)] }),
+          new TableCell({ children: [new Paragraph(nameWithPack(p))] }),
           new TableCell({ children: [new Paragraph(p.qty.toString())] }),
         ],
       })),
@@ -1458,7 +1464,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       // Parts without an img/<code>.png get a "No Img" cell, matching the
       // PDF and DOCX exporters, instead of aborting the whole export.
       if (!img) {
-        sheet.addRow({ image: "No Img", sku: p.code, name: p.name, qty: p.qty });
+        sheet.addRow({ image: "No Img", sku: p.code, name: nameWithPack(p), qty: p.qty });
         sheet.getRow(rowIndex).height = 18;
         continue;
       }
@@ -1470,7 +1476,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const drawW = Math.round(w * scale);
       const drawH = Math.round(h * scale);
 
-      sheet.addRow({ sku: p.code, name: p.name, qty: p.qty });
+      sheet.addRow({ sku: p.code, name: nameWithPack(p), qty: p.qty });
       sheet.getRow(rowIndex).height = Math.max(drawH * PX_TO_PT + 4, 18);
       sheet.addImage(imageId, {
         tl:  { col: 0, row: rowIndex - 1 },
@@ -1483,7 +1489,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // ─── #cart/<code>:<qty>,… — StudioCraft's "Add to MATRIX Store cart"
-  // fills the bag with a model's parts (codes URI-encoded). ────────
+  // fills the bag with a model's parts (codes URI-encoded; qty counts
+  // packs, like every quantity here). ─────────────────────────────
   function applyCartRoute(raw) {
     for (const entry of raw.split(",")) {
       const i = entry.lastIndexOf(":");

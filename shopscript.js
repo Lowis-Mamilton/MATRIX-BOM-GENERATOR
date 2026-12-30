@@ -1482,12 +1482,34 @@ document.addEventListener("DOMContentLoaded", async () => {
     saveAs(new Blob([buffer], { type: "application/octet-stream" }), "MATRIX_BOM.xlsx");
   }
 
+  // ─── #cart/<code>:<qty>,… — StudioCraft's "Add to MATRIX Store cart"
+  // fills the bag with a model's parts (codes URI-encoded). ────────
+  function applyCartRoute(raw) {
+    for (const entry of raw.split(",")) {
+      const i = entry.lastIndexOf(":");
+      if (i <= 0) continue;
+      const code = safeDecode(entry.slice(0, i)).trim();
+      const qty  = Math.floor(Number(entry.slice(i + 1)));
+      const p    = productData.find(x => x.code === code);
+      if (p && Number.isFinite(qty) && qty > 0) p.qty = qty;
+    }
+  }
+
   // ─── Routing: #item/<code> opens a product detail page, anything
   // else falls back to the last (or default) category. ──────────
   function handleHashRoute() {
     const item   = location.hash.match(/^#item\/(.+)$/);
     const search = location.hash.match(/^#search\/(.*)$/);
-    if (item) {
+    const cart   = location.hash.match(/^#cart\/(.*)$/);
+    if (cart) {
+      applyCartRoute(cart[1]);
+      // Drop the hash so a reload does not fill the bag again.
+      history.replaceState(null, "", location.pathname + location.search);
+      resetSearchBox();
+      showSection(lastCategory, lastMobileAll);
+      highlightSidebarFor(lastCategory);
+      openPanel();
+    } else if (item) {
       showProductDetail(safeDecode(item[1]));
     } else if (search && safeDecode(search[1]).trim()) {
       showSearchResults(safeDecode(search[1]).trim());
